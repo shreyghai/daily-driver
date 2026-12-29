@@ -1,0 +1,111 @@
+:root {
+  --bg: #ffffff;
+  --home-bg: #a0e4ff; /* matches the hero image's backdrop exactly */
+  --text: #121213;
+  --muted: #6b6b6b;
+  --border: #d3d6da;
+  --accent: #c8102e; /* Torch Red */
+  --good: #6aaa64;
+  --bad: #d64545;
+
+  --font-title: "Racing Sans One", "Barlow Condensed", sans-serif;
+  --font-label: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Dashboard-style labels: condensed, uppercase, a little spaced out */
+.btn, .meta, .count, .stats span, .next span {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btn {
+  display: block; width: 100%; max-width: 240px; margin: 0 auto;
+  padding: 14px 20px; border-radius: 999px; border: 1px solid var(--text);
+  background: transparent; color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer;
+}
+.btn.primary { background: var(--text); color: #fff; }
+.icon-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text); }
+
+/* ---------- Home (Wordle-style splash) ---------- */
+.home {
+  min-height: 100%; background: var(--home-bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px;
+}
+/* The source image is square with empty space above/below the car
+   (car sits at rows 315–551 of 740). Crop to a wide strip around it so
+   it doesn't push the title down. Page bg = image bg, so no edges show. */
+.hero-car {
+  width: min(360px, 86vw);
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  object-position: center 64%;
+  margin: 8px 0 28px;
+  animation: drive-in .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes drive-in {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-car { animation: none; } }
+.home h1 {
+  font-family: var(--font-title); font-weight: 400; font-style: italic;
+  font-size: 56px; line-height: 1; margin: 0 0 10px; letter-spacing: .01em;
+}
+.meta { display: flex; flex-direction: column; gap: 4px; margin-top: 28px; font-size: 16px; font-weight: 600; }
+.meta b { font-size: 18px; font-weight: 700; }
+
+/* ---------- Play ---------- */
+.play { max-width: 480px; margin: 0 auto; padding: 16px 18px 40px; }
+.play-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.dots { flex: 1; display: flex; justify-content: center; gap: 8px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: var(--border); }
+.dot.current { background: var(--text); }
+.dot.good { background: var(--good); }
+.dot.bad { background: var(--bad); }
+.count { font-size: 14px; color: var(--muted); width: 32px; text-align: right; }
+
+.part-image {
+  background: #2b2f36; border-radius: 12px; aspect-ratio: 1 / 1; max-height: 300px;
+  margin: 0 auto 18px; overflow: hidden;
+}
+.part-image svg, .part-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.option {
+  padding: 14px 8px; border: 2px solid var(--border); border-radius: 8px; background: #fff;
+  font-family: var(--font-body); font-size: 16px; font-weight: 600; cursor: pointer; color: var(--text);
+}
+.option:hover:not(:disabled) { border-color: #878a8c; }
+.option:disabled { cursor: default; }
+.option.correct { background: var(--good); border-color: var(--good); color: #fff; }
+.option.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+.feedback { margin-top: 16px; text-align: center; }
+.feedback p { font-size: 16px; line-height: 1.4; margin: 0 0 14px; }
+.feedback .good { color: var(--good); }
+.feedback .bad { color: var(--bad); }
+
+/* ---------- Results ---------- */
+.results { position: relative; max-width: 420px; margin: 0 auto; padding: 48px 24px; text-align: center; }
+.results .close { position: absolute; top: 12px; right: 12px; }
+.results h2 { font-family: var(--font-title); font-weight: 400; font-style: italic; font-size: 36px; margin: 0; }
+.score { font-family: var(--font-label); font-size: 64px; font-weight: 700; line-height: 1; margin: 10px 0; }
+.grid { font-size: 28px; letter-spacing: 4px; margin-bottom: 24px; }
+.stats { display: flex; justify-content: center; gap: 24px; margin-bottom: 24px; }
+.stats div { display: flex; flex-direction: column; }
+.stats b { font-family: var(--font-label); font-size: 34px; font-weight: 700; }
+.stats span { font-size: 12px; color: var(--muted); }
+.next { display: flex; flex-direction: column; margin-bottom: 20px; }
+.next b { font-family: var(--font-label); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
