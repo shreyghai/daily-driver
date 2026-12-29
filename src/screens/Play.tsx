@@ -54,7 +54,7 @@ export function Play({ onDone, onQuit }: Props) {
       </div>
 
       <div className="part-image">
-        {q.part.photo ? <img src={q.part.photo} alt="Mystery car part" /> : q.part.art}
+        {q.part.photo ? <img src={`${import.meta.env.BASE_URL}${q.part.photo}`} alt="Mystery car part" /> : q.part.art}
       </div>
 
       <div className="options">

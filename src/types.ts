@@ -12,7 +12,7 @@ export interface Part {
   fact: string;
   /** Drawn illustration. Used when no photo is provided. */
   art: ReactElement;
-  /** Optional real photo, e.g. "/parts/spark-plug.jpg" (put files in /public/parts). */
+  /** Optional real photo, e.g. "parts/spark-plug.jpg" (put files in /public/parts). No leading slash. */
   photo?: string;
 }
 

@@ -29,7 +29,7 @@ export default function App() {
   return (
     <section className="home">
       <h1>Daily Driver</h1>
-      <img className="hero-car" src="/hero-car.png" alt="Blue Corvette C8" />
+      <img className="hero-car" src={`${import.meta.env.BASE_URL}hero-car.png`} alt="Blue Corvette C8" />
       {todayResults ? (
         <button className="btn primary" onClick={() => setScreen("results")}>See today's results</button>
       ) : (
