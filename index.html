@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#a0e4ff" />
+    <!-- blue before the app loads; zero specificity so the app CSS can override it -->
+    <style>:where(html) { background: #a0e4ff; }</style>
     <title>Daily Driver</title>
   </head>
   <body>

@@ -22,6 +22,8 @@
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
+html { background: var(--bg); }
+html.home-active, html.home-active body { background: var(--home-bg); }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -39,9 +41,10 @@ body {
 
 /* ---------- Home (Wordle-style splash) ---------- */
 .home {
-  min-height: 100%; background: var(--home-bg);
+  min-height: 100%; min-height: 100dvh; background: var(--home-bg);
+  padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom));
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 24px;
+  text-align: center; padding-left: 24px; padding-right: 24px;
 }
 /* The source image is square with empty space above/below the car
    (car sits at rows 315–551 of 740). Crop to a wide strip around it so
@@ -67,7 +70,7 @@ body {
 .meta b { font-size: 18px; font-weight: 700; }
 
 /* ---------- Play ---------- */
-.play { max-width: 480px; margin: 0 auto; padding: 16px 18px 40px; }
+.play { max-width: 480px; margin: 0 auto; padding: 16px 18px 40px; padding-top: max(16px, env(safe-area-inset-top)); }
 .play-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .dots { flex: 1; display: flex; justify-content: center; gap: 8px; }
 .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--border); }
@@ -98,7 +101,7 @@ body {
 .feedback .bad { color: var(--bad); }
 
 /* ---------- Results ---------- */
-.results { position: relative; max-width: 420px; margin: 0 auto; padding: 48px 24px; text-align: center; }
+.results { position: relative; max-width: 420px; margin: 0 auto; padding: 48px 24px; padding-top: max(48px, env(safe-area-inset-top)); text-align: center; }
 .results .close { position: absolute; top: 12px; right: 12px; }
 .results h2 { font-family: var(--font-title); font-weight: 400; font-style: italic; font-size: 36px; margin: 0; }
 .score { font-family: var(--font-label); font-size: 64px; font-weight: 700; line-height: 1; margin: 10px 0; }
